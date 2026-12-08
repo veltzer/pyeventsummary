@@ -1,4 +1,4 @@
-""" test_pyeventsummary.py """
+"""test_pyeventsummary.py"""
 
 from enum import Enum
 from typing import Any

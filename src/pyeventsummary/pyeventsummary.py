@@ -1,4 +1,4 @@
-""" pyeventsummary.py """
+"""pyeventsummary.py"""
 
 import sys
 from collections import defaultdict
@@ -24,12 +24,12 @@ class EventSummary:
     err_msg = "only enum values are allowed"
 
     def __init__(
-            self,
-            # We specify that the class must be a *subclass* of Enum, not just any type.
-            enum_class: type[Enum] | None = None,
-            enum_classes: list[type[Enum]] | None = None,
-            num_exceptions_saved: int = 10,
-            num_events_data_saved: int = 10,
+        self,
+        # We specify that the class must be a *subclass* of Enum, not just any type.
+        enum_class: type[Enum] | None = None,
+        enum_classes: list[type[Enum]] | None = None,
+        num_exceptions_saved: int = 10,
+        num_events_data_saved: int = 10,
     ) -> None:
         classes: list[type[Enum]] = []
         if enum_class is not None:
@@ -77,12 +77,10 @@ class EventSummary:
             for enum_member in cls:
                 num_events = self.events[enum_member]
                 if num_events > 0 or show_zero_events:
-                    print(f"event {enum_member.name} happened {num_events} times",
-                          file=output_file_handle)
+                    print(f"event {enum_member.name} happened {num_events} times", file=output_file_handle)
         print("exceptions", file=output_file_handle)
         for exception_type, exception_count in self.exceptions_count.items():
-            print(f"exception_type {exception_type} happened {exception_count} time(s)",
-                  file=output_file_handle)
+            print(f"exception_type {exception_type} happened {exception_count} time(s)", file=output_file_handle)
         print("event types", file=output_file_handle)
         for event_type, event_data_list in self.events_data_saved.items():
             print(f"event type {event_type}", file=output_file_handle)
@@ -92,7 +90,9 @@ class EventSummary:
     def __enter__(self) -> None:
         pass
 
-    def __exit__(self, e_type: type[BaseException] | None, e_val: BaseException | None, trace_back: TracebackType | None) -> bool | None:
+    def __exit__(
+        self, e_type: type[BaseException] | None, e_val: BaseException | None, trace_back: TracebackType | None
+    ) -> bool | None:
         if e_type is not None:
             self.exceptions_count[e_type] += 1
             if len(self.exceptions_saved[e_type]) < self.num_exceptions_saved:
